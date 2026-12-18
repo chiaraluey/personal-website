@@ -1,7 +1,7 @@
 """Generates the static pages. Run: python3 src/build.py"""
 import os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '48'
+V = '49'
 E = html.escape
 
 NAV = [('about.html', 'About'), ('work.html', 'Work'), ('projects.html', 'Projects'), ('design.html', 'Design'), ('press.html', 'Press'), ('campus.html', '3D Campus')]
@@ -81,9 +81,9 @@ INDEX = [
 ]
 home = f'''<section class="home">
   <div class="home-text">
-    <p class="hello reveal">Hi! Nice to meet you.</p>
-    <h1 class="home-name" data-split>I’m Chiara Luey.</h1>
-    <p class="lead reveal">A freshman at Cornell studying Environmental Engineering. I love energy and economics: how clean power gets invented, paid for and brought to the people who need it most.</p>
+    <p class="hello reveal">Hi, nice to meet you.</p>
+    <h1 class="home-name">I’m Chiara Luey.</h1>
+    <p class="lead reveal">I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems from first principles, and building things that hold up in the real world — from clean-energy research and power-market simulations to AI evals, quant models and little tools for campus.</p>
     <ul class="index">{''.join(f'<li class="reveal"><a href="{h}" data-img="{img}"><span class="ix-t">{t}</span><span class="ix-d">{d}</span><i>→</i></a></li>' for h, t, d, img in INDEX)}</ul>
   </div>
   <figure class="home-photo"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
@@ -116,8 +116,8 @@ work = head('Work', 'Clean energy, venture and research. Every row links to the 
 <p class="more reveal"><a href="https://www.linkedin.com/in/chiara-luey" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></p>'''
 
 # ---------- projects ----------
-projects = head('Projects', 'Science-fair research, a published paper and things I’ve built. Click one for posters and details.') + '''
-<div class="filters reveal"><button class="f on" data-f="all">All</button><button class="f" data-f="research">Research</button><button class="f" data-f="energy">Energy</button><button class="f" data-f="web">Web</button></div>
+projects = head('Projects', 'Things I’ve built, AI evals, simulations, science-fair research and a published paper. Click any card for details.') + '''
+<div class="filters reveal"><button class="f on" data-f="all">All</button><button class="f" data-f="ai">AI &amp; Evals</button><button class="f" data-f="web">Web &amp; 3D</button><button class="f" data-f="research">Research</button><button class="f" data-f="energy">Energy</button></div>
 <div class="tiles" id="tiles"></div>
 <p class="more reveal"><a href="https://github.com/chiaraluey" target="_blank" rel="noopener">More on GitHub ↗</a></p>'''
 
@@ -181,21 +181,35 @@ PRESS_ITEMS = [(t, o, u, im) for t, o, u, im in ARTICLES[:4]]
 press_html = '<li><button class="r-t" data-yt="wiUsqBOQTuw" data-img="assets/yt-tedx.jpg">“Circles”, my TEDx talk</button><span>TEDxCrystal Springs Youth</span></li>' + ''.join(f'<li><a class="r-t" href="{u}" target="_blank" rel="noopener" data-img="{im}">{E(t)}</a><span>{E(o)}</span></li>' for t, o, u, im in PRESS_ITEMS)
 LOGOS = [('cornell-seal.svg', 'Cornell'), ('stanford-s.svg', 'Stanford'), ('cognition.svg', 'Cognition'), ('cvc.svg', 'Cornell VC'), ('ted.svg', 'TEDx'), ('un.svg', 'UN'), ('westlight-mark.png', 'WestLight'), ('revolv-color.png', 'RE-volv'), ('platetale.png', 'PlateTale'), ('elytra.png', 'Elytra'), ('etc.png', 'ETC')]
 logos_html = ''.join(f'<img src="assets/logos/{s}" alt="{E(n)}" title="{E(n)}">' for s, n in LOGOS)
+FEATURED_PROJECTS = [
+    ('EDGE', 'https://github.com/chiaraluey/edge', 'Seven quant models running live in the browser — order book, market making, execution, Heston, stat arb, overfitting and HRP.', 'Quant · JS'),
+    ('Storage Call', 'https://github.com/chiaraluey/storage-call', 'An eval testing whether AI can pick a battery storage system that survives real physics and real ERCOT power markets.', 'AI Eval · Energy'),
+    ('Margin Physical', 'https://chiaraluey.github.io/margin-physical-Frontier-AI/', 'Evaluates AI-generated CAD parts against plane-stress FEM physics and unseen mechanical loads.', 'AI Eval · FEM'),
+    ('GCal Wrapped', 'https://chiaraluey.github.io/gcal-wrapped/', 'Spotify Wrapped for your Google Calendar — runs completely in your browser.', 'Web · JS'),
+    ('Cornell Simulator', 'https://github.com/chiaraluey/cornell-simulator', 'Walk, bike and fly around a 3D Cornell campus in your browser.', '3D · WebGL'),
+    ('Cornell Nutrition', 'https://github.com/chiaraluey/cornell-nutrition', 'A faster Cornell Dining menu and macro browser with live hours and Cornell Dairy flavors.', 'Web · Python'),
+    ('Swarm Cornell', 'https://github.com/chiaraluey/swarm-cornell', 'A tiny 3D Cornell diorama built by 12 AI agents at the same time.', '3D · Multi-agent'),
+]
+proj_html = ''.join(
+    f'<li><a class="r-t" href="{u}"{ext(u)}>{E(t)}</a><p>{E(d)}</p><p class="venue">{E(m)}</p></li>'
+    for t, u, d, m in FEATURED_PROJECTS
+)
+
 landing = f'''<section class="intro">
   <div class="intro-t">
-    <h1 class="big-name" aria-label="Chiara Luey">{''.join(f'<span aria-hidden="true" style="--i:{i}">{c}</span>' if c != ' ' else ' ' for i, c in enumerate('Chiara Luey'))}</h1>
-    <svg class="ink" viewBox="0 0 400 24" aria-hidden="true"><path d="M2 14 C 30 4, 52 4, 76 13 S 124 23, 150 12 S 200 2, 226 12 S 276 22, 302 12 S 350 4, 398 10"/></svg>
-    <p class="intro-sub">Environmental Engineering at Cornell</p>
-    <p class="intro-links"><a href="mailto:chiara@luey.us">Email</a><a href="https://www.linkedin.com/in/chiara-luey" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/chiaraluey" target="_blank" rel="noopener">GitHub</a></p>
-    <p class="intro-pages">{''.join(f'<a href="{h}">{n}</a>' for h, n in NAV[:-1])}</p>
+    <h1 class="big-name">Hi, I’m Chiara.</h1>
+    <p class="intro-bio">I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems from first principles, and building things that actually hold up in the real world — from clean-energy research and power-market simulations to AI evals, quant models and browser tools.</p>
+    <p class="intro-links"><a href="mailto:chiara@luey.us">Email</a><a href="https://www.linkedin.com/in/chiara-luey" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/chiaraluey" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@ChiaraLuey" target="_blank" rel="noopener">YouTube</a></p>
+    <p class="intro-pages">{''.join(f'<a href="{h}">{n}</a>' for h, n in NAV)}</p>
   </div>
-  <figure class="dots-wrap"><canvas id="dots" data-src="assets/portrait-cut.png" aria-label="Portrait of Chiara Luey"></canvas></figure>
+  <figure class="intro-photo"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
 </section>
 <div class="home">
 
-  <section class="h-sec reveal h-thesis">
-    <p class="thesis">Interested in venture capital, finance, AI, operations and energy.</p>
-    <p class="skills"><span>Skills:</span> Python, financial modeling, diligence, ArcGIS, predictive modeling, AI data cleaning</p>
+  <section class="h-sec reveal">
+    <h2>Projects</h2>
+    <ul class="h-list">{proj_html}</ul>
+    <p class="h-more"><a href="projects.html">All projects &amp; research →</a></p>
   </section>
 
   <section class="h-sec reveal">
