@@ -1,7 +1,7 @@
 """Generates the static pages. Run: python3 src/build.py"""
 import os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '48'
+V = '49'
 E = html.escape
 
 NAV = [('about.html', 'About'), ('work.html', 'Work'), ('projects.html', 'Projects'), ('design.html', 'Design'), ('press.html', 'Press'), ('campus.html', '3D Campus')]
@@ -81,9 +81,9 @@ INDEX = [
 ]
 home = f'''<section class="home">
   <div class="home-text">
-    <p class="hello reveal">Hi! Nice to meet you.</p>
-    <h1 class="home-name" data-split>I’m Chiara Luey.</h1>
-    <p class="lead reveal">A freshman at Cornell studying Environmental Engineering. I love energy and economics: how clean power gets invented, paid for and brought to the people who need it most.</p>
+    <p class="hello reveal">Hi, nice to meet you.</p>
+    <h1 class="home-name">I’m Chiara Luey.</h1>
+    <p class="lead reveal">I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems from first principles, and building things that hold up in the real world — from clean-energy research and power-market simulations to AI evals, quant models and little tools for campus.</p>
     <ul class="index">{''.join(f'<li class="reveal"><a href="{h}" data-img="{img}"><span class="ix-t">{t}</span><span class="ix-d">{d}</span><i>→</i></a></li>' for h, t, d, img in INDEX)}</ul>
   </div>
   <figure class="home-photo"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
@@ -194,8 +194,7 @@ landing = f'''<section class="intro">
 <div class="home">
 
   <section class="h-sec reveal h-thesis">
-    <p class="thesis">Interested in venture capital, finance, AI, operations and energy.</p>
-    <p class="skills"><span>Skills:</span> Python, financial modeling, diligence, ArcGIS, predictive modeling, AI data cleaning</p>
+    <p class="thesis">Hi, I’m Chiara. I love learning something new, solving problems, and figuring out how ideas actually work in the real world.</p>
   </section>
 
   <section class="h-sec reveal">
