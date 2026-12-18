@@ -40,7 +40,7 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-yt]');if(v
 // projects
 const tiles=$('#tiles');
 if(tiles&&window.PROJECTS){
-  tiles.innerHTML=PROJECTS.map((p,i)=>`<button class="tile reveal${p.poster?'':' tile-text'}" data-i="${i}" data-cat="${p.cat.join(' ')}">${p.poster?`<div class="t-img"><img src="${p.poster}" alt="" loading="lazy"></div>`:`<div class="t-copy"><span class="t-yr">${p.yr}</span><p class="t-desc">${p.d}</p><div class="t-tags">${p.tags.slice(0,3).map(t=>`<span>${t}</span>`).join('')}</div></div>`}<div class="t-b"><span class="t-t">${p.t}</span><span class="t-m">${p.yr} · ${p.m}</span></div></button>`).join('');
+  tiles.innerHTML=PROJECTS.map((p,i)=>`<button class="tile reveal" data-i="${i}" data-cat="${p.cat.join(' ')}"><div class="t-img">${p.poster?`<img src="${p.poster}" alt="" loading="lazy">`:`<div class="t-ph">${p.t[0]}</div>`}</div><div class="t-b"><span class="t-t">${p.t}</span><span class="t-m">${p.yr} · ${p.m}</span></div></button>`).join('');
   tiles.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const p=PROJECTS[t.dataset.i];
     const imgs=[p.yt?null:p.poster,...(p.extra||[])].filter(Boolean).map(s=>`<a href="${s}" data-full="${s}"><img src="${s}" alt=""></a>`).join('');
     openLB(`<div class="pm"><h2>${p.t}</h2><p class="pm-m">${p.yr} · ${p.m}</p><p>${p.d}</p>${p.more?`<ul>${p.more.map(m=>`<li>${m}</li>`).join('')}</ul>`:''}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${p.yt}?rel=0" allow="encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`:''}${imgs?`<div class="pm-imgs">${imgs}</div>`:''}<a class="btn" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel||'Open'} ↗</a></div>`)});
@@ -58,7 +58,8 @@ const fine=matchMedia('(pointer:fine)').matches;
 if(window.Lenis&&!reduce){const lenis=new Lenis({lerp:.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
   if(location.hash){const el=document.querySelector(location.hash);if(el)setTimeout(()=>lenis.scrollTo(el,{offset:-90}),300)}
   window.addEventListener('scroll',()=>document.dispatchEvent(new Event('lscroll')),{passive:true})}
-// 3D tilt removed for calm, editorial feel
+// 3D tilt + sheen on tiles, videos, photos
+if(fine&&!reduce)document.addEventListener('mousemove',e=>{const t=e.target.closest('.tile,.vid,.ph');$$('.tilting').forEach(o=>{if(o!==t){o.classList.remove('tilting');o.style.transform=''}});if(!t)return;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;t.classList.add('tilting');t.style.setProperty('--sx',px*100+'%');t.style.setProperty('--sy',py*100+'%');t.style.transform=`perspective(900px) rotateX(${(.5-py)*7}deg) rotateY(${(px-.5)*9}deg) translateY(-4px)`});
 // timeline line draws with scroll
 const lines=$$('.rows');const drawLines=()=>lines.forEach(l=>{const r=l.getBoundingClientRect();l.style.setProperty('--p',Math.min(Math.max((innerHeight*.75-r.top)/r.height,0),1))});
 addEventListener('scroll',drawLines,{passive:true});drawLines();
