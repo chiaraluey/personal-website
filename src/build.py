@@ -1,10 +1,11 @@
 """Generates the static pages. Run: python3 src/build.py"""
 import os, html
+from writings import ESSAYS, OPEN_QUESTIONS, READING_LIST
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '49'
+V = '50'
 E = html.escape
 
-NAV = [('about.html', 'About'), ('work.html', 'Work'), ('projects.html', 'Projects'), ('design.html', 'Design'), ('press.html', 'Press'), ('campus.html', '3D Campus')]
+NAV = [('writing.html', 'Writing'), ('about.html', 'About'), ('work.html', 'Work'), ('projects.html', 'Projects'), ('design.html', 'Design'), ('press.html', 'Press'), ('campus.html', '3D Campus')]
 SOCIALS = [('LinkedIn', 'https://www.linkedin.com/in/chiara-luey'), ('GitHub', 'https://github.com/chiaraluey'), ('YouTube', 'https://www.youtube.com/@ChiaraLuey')]
 
 THEME_BOOT = "<script>(()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(location.search.includes('embed'))document.documentElement.classList.add('embed')})()</script>"
@@ -16,24 +17,27 @@ THEME_BTN = f'<button class="theme" id="theme" aria-label="Toggle dark mode">{SU
 def ext(url):
     return ' target="_blank" rel="noopener"' if url.startswith('http') else ''
 
-def page(slug, title, desc, body, scripts='', hdr=None):
-    header = hdr.format(nav='{nav}', theme=THEME_BTN) if hdr else ('' if slug == 'index.html' else '<header class="top"><a class="brand" href="index.html">← Chiara Luey</a></header>')
+def page(slug, title, desc, body, scripts='', hdr=None, prefix=''):
     cur = ' aria-current="page"'
-    nav = ''.join(f'<a href="{h}"{cur if h == slug else ""}>{n}</a>' for h, n in NAV)
+    active_slug = 'writing.html' if slug.startswith('writing/') else slug
+    nav = ''.join(f'<a href="{prefix}{h}"{cur if h == active_slug else ""}>{n}</a>' for h, n in NAV)
+    top_nav = ''.join(f'<a href="{prefix}{h}"{cur if h == active_slug else ""}>{n}</a>' for h, n in NAV[:-1])
+    header = hdr.format(nav='{nav}', theme=THEME_BTN) if hdr else ('' if slug == 'index.html' else f'<header class="top"><a class="brand" href="{prefix}index.html">← Chiara Luey</a><nav class="top-nav">{top_nav}</nav></header>')
     soc = ''.join(f'<a href="{u}"{ext(u)}>{n}</a>' for n, u in SOCIALS)
+    page_cls = slug.replace('/', '-').split('.')[0]
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta property="og:title" content="{E(title)}"><meta property="og:image" content="assets/portrait.jpg">
+<meta property="og:title" content="{E(title)}"><meta property="og:image" content="{prefix}assets/portrait.jpg">
 {THEME_BOOT}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v={V}">
+<link rel="stylesheet" href="{prefix}site.css?v={V}">
 </head>
-<body class="p-{slug.split('.')[0]}">
+<body class="p-{page_cls}">
 {header.replace('{nav}', nav)}
 <main class="main">
 {body}
@@ -48,7 +52,7 @@ def page(slug, title, desc, body, scripts='', hdr=None):
 <div class="hover-img" id="hoverImg" aria-hidden="true"><img alt=""></div>
 <div class="toast" id="toast">Copied</div>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-{scripts}<script src="site.js?v={V}"></script>
+{scripts}<script src="{prefix}site.js?v={V}"></script>
 </body>
 </html>
 '''
@@ -71,23 +75,21 @@ def rows(items):
 def head(title, sub):
     return f'<div class="page-head"><h1 class="page-title" data-split>{title}</h1><p class="page-sub reveal">{sub}</p></div>'
 
-# ---------- home ----------
-INDEX = [
-    ('work.html', 'Work', 'Cornell VC, WestLight, Stanford, PlateTale', 'assets/pce-team.jpg'),
-    ('projects.html', 'Projects', 'Research, code and Chiara Malia', 'assets/ac-poster.jpg'),
-    ('design.html', 'Design', 'Brand, product and poster work', 'assets/design/f-nutrition.jpg'),
-    ('press.html', 'Press', 'TEDx, podcasts and articles', 'assets/yt-tedx.jpg'),
-    ('about.html#service', 'Service & honors', 'Energizing Youth, the UN youth group, awards', 'assets/classroom.jpg'),
-]
-home = f'''<section class="home">
-  <div class="home-text">
-    <p class="hello reveal">Hi, nice to meet you.</p>
-    <h1 class="home-name">I’m Chiara Luey.</h1>
-    <p class="lead reveal">I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems from first principles, and building things that hold up in the real world — from clean-energy research and power-market simulations to AI evals, quant models and little tools for campus.</p>
-    <ul class="index">{''.join(f'<li class="reveal"><a href="{h}" data-img="{img}"><span class="ix-t">{t}</span><span class="ix-d">{d}</span><i>→</i></a></li>' for h, t, d, img in INDEX)}</ul>
+# ---------- about ----------
+questions_html = ''.join(f'<li class="q-item reveal"><span class="q-tag">{E(tag)}</span><p>{E(q)}</p></li>' for tag, q in OPEN_QUESTIONS)
+reading_html = ''.join(f'<li class="rd-item reveal"><span class="rd-t">{E(t)}</span><span class="rd-a">{E(a)}</span><p>{E(note)}</p></li>' for t, a, note in READING_LIST)
+home = head('About', 'Environmental Engineering at Cornell — clean energy, physical systems, and building things from first principles.') + f'''
+<div class="about-grid">
+  <div class="about-copy reveal">
+    <p>Hi, I’m Chiara. I’m a freshman at Cornell studying Environmental Engineering, drawn to the intersection of physical systems, clean-energy economics, and software.</p>
+    <p>I like learning something new, taking apart how a system actually works — whether it’s a copper–MOF catalyst surface, a school-district capital budget, or an ERCOT battery dispatch curve — and building concrete things that hold up outside a slide deck.</p>
+    <p>Outside classes, I work with Cornell Venture Capital on AI-infrastructure diligence, advise on local clean-energy grants at WestLight Energy, run my jewelry brand Chiara Malia, and write notes here on energy, research, and what I’m learning.</p>
+    <p class="about-links"><a href="writing.html">Read my writing →</a><a href="work.html">Full work history →</a><a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
   </div>
-  <figure class="home-photo"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
-</section>'''
+  <figure class="about-photo reveal"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
+</div>
+<section class="group" id="questions"><h2 class="g-t reveal">Questions I’m thinking about</h2><ul class="q-list">{questions_html}</ul></section>
+<section class="group" id="reading"><h2 class="g-t reveal">Reading &amp; references</h2><ul class="rd-list">{reading_html}</ul></section>'''
 
 # ---------- work ----------
 CORNELL = [
@@ -206,8 +208,19 @@ landing = f'''<section class="intro">
   </section>
 
   <section class="h-sec reveal">
+    <h2>Writing</h2>
+    <ul class="h-writing">{''.join(f'<li><a class="hw-row" href="writing/{e["slug"]}.html"><span class="hw-t">{E(e["title"])}</span><span class="hw-m">{E(e["date"])}</span></a><p class="hw-sub">{E(e["subtitle"])}</p></li>' for e in ESSAYS)}</ul>
+    <p class="h-more"><a href="writing.html">All essays &amp; notes →</a></p>
+  </section>
+
+  <section class="h-sec reveal">
     <h2>Research</h2>
     <ul class="h-list">{res_html}</ul>
+  </section>
+
+  <section class="h-sec reveal">
+    <h2>Currently</h2>
+    <p>Studying Environmental Engineering in Ithaca, digging into grid-scale battery economics and verifiable physical benchmarks for AI, and writing down what I learn as I go. Always glad to talk — <a href="mailto:chiara@luey.us">chiara@luey.us</a>.</p>
   </section>
 
   <section class="h-sec reveal">
@@ -248,11 +261,61 @@ design = f'''<div class="d-wrap">
 </div>
 <div class="d-cap" id="dCap" aria-hidden="true"></div>'''
 
+# ---------- writing ----------
+def render_essay_body(blocks):
+    parts = []
+    for kind, text in blocks:
+        if kind == 'p':
+            parts.append(f'<p>{E(text)}</p>')
+        elif kind == 'h2':
+            parts.append(f'<h2>{E(text)}</h2>')
+        elif kind == 'quote':
+            parts.append(f'<blockquote class="essay-quote">{E(text)}</blockquote>')
+        elif kind == 'note':
+            parts.append(f'<aside class="essay-note"><span>Note</span><p>{E(text)}</p></aside>')
+    return '\n'.join(parts)
+
+writing_items = ''.join(
+    f'''<li class="w-item reveal" data-topic="{E(e["topic"])}">
+      <a class="w-link" href="writing/{e["slug"]}.html">
+        <span class="w-meta"><span>{E(e["kind"])}</span><span>·</span><span>{E(e["topic_label"])}</span><span>·</span><span>{E(e["read_time"])}</span></span>
+        <span class="w-title">{E(e["title"])}</span>
+        <span class="w-sub">{E(e["subtitle"])}</span>
+      </a>
+      <span class="w-date">{E(e["date"])}</span>
+    </li>'''
+    for e in ESSAYS
+)
+
+writing_page = head('Writing', 'Essays, research notes, and things I’m trying to understand better.') + f'''
+<div class="filters reveal" id="w-filters">
+  <button class="f on" data-wf="all">All</button>
+  <button class="f" data-wf="energy">Energy &amp; Policy</button>
+  <button class="f" data-wf="research">Research</button>
+  <button class="f" data-wf="ai">AI &amp; Systems</button>
+  <button class="f" data-wf="personal">Personal</button>
+</div>
+<ul class="w-list" id="w-list">{writing_items}</ul>
+<section class="group" id="notebook">
+  <h2 class="g-t reveal">Notebook · Open Questions</h2>
+  <p class="nb-intro reveal">Short threads I don’t have clean answers to yet — if you’re working on any of these, I’d love to hear from you.</p>
+  <ul class="q-list">{questions_html}</ul>
+</section>
+<script>
+document.getElementById('w-filters')?.addEventListener('click', e => {{
+  const b = e.target.closest('[data-wf]'); if (!b) return;
+  document.querySelectorAll('#w-filters .f').forEach(x => x.classList.toggle('on', x === b));
+  const k = b.dataset.wf;
+  document.querySelectorAll('#w-list .w-item').forEach(li => li.classList.toggle('hide', k !== 'all' && li.dataset.topic !== k));
+}});
+</script>'''
+
 home += f'<section class="group" id="service"><h2 class="g-t reveal">Service</h2>{rows(SERVICE)}</section><section class="group" id="honors"><h2 class="g-t reveal">Honors</h2><ul class="honors">' + ''.join(f'<li class="reveal"><span class="h-y">{E(y)}</span><span class="h-t">{E(t)}</span><span class="h-o">{E(o)}</span></li>' for y, t, o in HONORS) + '</ul></section>'
 projects += '<section class="group" id="malia"><h2 class="g-t reveal">Chiara Malia, my jewelry brand</h2>' + jewelry.split('</div>', 1)[1] + '</section>'
 PAGES = [
-    ('index.html', 'Chiara Luey', 'Chiara Luey: Cornell Environmental Engineering. Published catalyst research, TEDx speaker, Cornell VC Cognition AI deal team.', landing, ''),
-    ('about.html', 'About · Chiara Luey', 'Chiara Luey: Cornell Environmental Engineering student working on clean energy and economics.', home, ''),
+    ('index.html', 'Chiara Luey', 'Chiara Luey: Cornell Environmental Engineering. Writing, published catalyst research, clean energy, and Cornell VC.', landing, ''),
+    ('writing.html', 'Writing · Chiara Luey', 'Essays, research notes, and open questions by Chiara Luey.', writing_page, ''),
+    ('about.html', 'About · Chiara Luey', 'Chiara Luey: Cornell Environmental Engineering student working on clean energy, research, and systems.', home, ''),
     ('work.html', 'Work · Chiara Luey', 'Experience at Cornell Venture Capital, WestLight Energy, Stanford and more.', work, ''),
     ('projects.html', 'Projects · Chiara Luey', 'Research projects, code and Chiara Malia jewelry.', projects, f'<script src="assets/projects.js?v={V}"></script>'),
     ('press.html', 'Press · Chiara Luey', 'TEDx talk, podcasts and articles.', press, ''),
@@ -261,7 +324,36 @@ PAGES = [
 for slug, title, desc, body, scripts, *h in PAGES:
     with open(os.path.join(ROOT, slug), 'w') as f:
         f.write(page(slug, title, desc, body, scripts, *h))
+
+# Build individual essay pages under writing/<slug>.html
+os.makedirs(os.path.join(ROOT, 'writing'), exist_ok=True)
+for idx, e in enumerate(ESSAYS):
+    prev_e = ESSAYS[idx - 1] if idx > 0 else None
+    next_e = ESSAYS[idx + 1] if idx + 1 < len(ESSAYS) else None
+    pager_links = []
+    if prev_e:
+        pager_links.append(f'<a class="ep-prev" href="{prev_e["slug"]}.html"><small>← Previous</small><span>{E(prev_e["title"])}</span></a>')
+    if next_e:
+        pager_links.append(f'<a class="ep-next" href="{next_e["slug"]}.html"><small>Next →</small><span>{E(next_e["title"])}</span></a>')
+    essay_html = f'''<article class="essay">
+  <header class="essay-head">
+    <p class="essay-kicker"><a href="../writing.html">← All writing</a><span>·</span><span>{E(e["kind"])}</span><span>·</span><span>{E(e["date"])}</span><span>·</span><span>{E(e["read_time"])}</span></p>
+    <h1 class="essay-title">{E(e["title"])}</h1>
+    <p class="essay-sub">{E(e["subtitle"])}</p>
+  </header>
+  <div class="essay-body">
+    {render_essay_body(e["body"])}
+  </div>
+  <footer class="essay-foot">
+    <p class="essay-sign">Written by Chiara Luey · Thoughts or disagreements? <a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
+    <nav class="essay-pager">{''.join(pager_links)}</nav>
+  </footer>
+</article>'''
+    out_slug = f'writing/{e["slug"]}.html'
+    with open(os.path.join(ROOT, out_slug), 'w') as f:
+        f.write(page(out_slug, f'{e["title"]} · Chiara Luey', e['subtitle'], essay_html, prefix='../'))
+
 for old, new in [('service.html', 'about.html#service'), ('jewelry.html', 'projects.html#malia')]:
     with open(os.path.join(ROOT, old), 'w') as f:
         f.write(f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="{new}"><a href="{new}">Moved here</a>')
-print('built', len(PAGES), 'pages')
+print('built', len(PAGES), 'pages +', len(ESSAYS), 'essays')

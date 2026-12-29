@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Actually Makes a Good Engineering Benchmark for AI · Chiara Luey</title>
+<meta name="description" content="Why static multiple-choice tests saturate — and what changes when you grade models against deterministic physics and hidden stress cases.">
+<meta property="og:title" content="What Actually Makes a Good Engineering Benchmark for AI · Chiara Luey"><meta property="og:image" content="../assets/portrait.jpg">
+<script>(()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(location.search.includes('embed'))document.documentElement.classList.add('embed')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=50">
+</head>
+<body class="p-writing-engineering-benchmarks-for-ai">
+<header class="top"><a class="brand" href="../index.html">← Chiara Luey</a><nav class="top-nav"><a href="../writing.html" aria-current="page">Writing</a><a href="../about.html">About</a><a href="../work.html">Work</a><a href="../projects.html">Projects</a><a href="../design.html">Design</a><a href="../press.html">Press</a></nav></header>
+<main class="main">
+<article class="essay">
+  <header class="essay-head">
+    <p class="essay-kicker"><a href="../writing.html">← All writing</a><span>·</span><span>Essay</span><span>·</span><span>Oct 2026</span><span>·</span><span>5 min read</span></p>
+    <h1 class="essay-title">What Actually Makes a Good Engineering Benchmark for AI</h1>
+    <p class="essay-sub">Why static multiple-choice tests saturate — and what changes when you grade models against deterministic physics and hidden stress cases.</p>
+  </header>
+  <div class="essay-body">
+    <p>Spend enough time reading AI-infrastructure pitches or testing frontier models on technical problems and you start noticing a strange split: models can score in the top percentile on textbook exams while still making brittle, unphysical mistakes the moment you ask them to size a real battery or design a bracket that won’t snap under load.</p>
+<p>The problem usually isn’t that the model “doesn’t know the formula.” It’s that most benchmarks grade the explanation instead of grading the artifact against reality.</p>
+<h2>Grade the physics, not the prose</h2>
+<p>In engineering, a design either survives the load case or it yields. A battery storage system either captures real merchant arbitrage in ERCOT without degrading past its warranty or it loses money when price spreads compress. When you build an evaluation around a deterministic simulator — a plane-stress finite-element solver for a 3D-printable part, or a linear-program dispatch oracle over real grid pricing and weather outages — the model can’t talk its way past a bad assumption.</p>
+<p>The single biggest design principle I’ve learned from building physical and energy evals is to hold out unseen stress scenarios. If a model knows the exact nominal load in advance, it will over-optimize to the narrowest possible margin. When you test its output against off-axis tugs, elevated operating temperatures, or grid-outage reliability runs it never saw in the prompt, you immediately separate pattern-matching from real engineering margin.</p>
+<blockquote class="essay-quote">“A model that writes a confident paragraph about safety factors and still outputs a part that snaps at 1.2× load didn’t solve the problem.”</blockquote>
+<h2>Why this matters beyond benchmarks</h2>
+<p>Through Cornell Venture Capital I’ve spent a lot of time looking at early-stage AI-infrastructure startups — companies trying to put agents into workflows where errors actually cost money or break hardware. The teams that stand out almost never treat evaluation as an afterthought. They build tight, verifiable feedback loops where code, physics, or market data tells the system immediately whether it was right.</p>
+<p>As models get better at sounding plausible, the value of ground-truth environments only goes up. The most interesting AI work right now isn’t just making models larger — it’s building the simulators and test benches that keep them honest.</p>
+  </div>
+  <footer class="essay-foot">
+    <p class="essay-sign">Written by Chiara Luey · Thoughts or disagreements? <a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
+    <nav class="essay-pager"><a class="ep-prev" href="tailpipe-co2-thermodynamics.html"><small>← Previous</small><span>Notes on Turning Tailpipe CO₂ into Fuel (and Where the Thermodynamics Bite)</span></a><a class="ep-next" href="circles-and-small-things.html"><small>Next →</small><span>Circles, Margin Notes, and Building Small Things That Last</span></a></nav>
+  </footer>
+</article>
+</main>
+<footer class="ftr">
+  <nav class="ftr-nav"><a href="../writing.html" aria-current="page">Writing</a><a href="../about.html">About</a><a href="../work.html">Work</a><a href="../projects.html">Projects</a><a href="../design.html">Design</a><a href="../press.html">Press</a><a href="../campus.html">3D Campus</a></nav>
+  <button class="copy" data-copy="chiara@luey.us">chiara@luey.us</button>
+  <div class="ftr-links"><a href="https://www.linkedin.com/in/chiara-luey" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/chiaraluey" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@ChiaraLuey" target="_blank" rel="noopener">YouTube</a></div>
+  <span class="ftr-c"><span class="clock" id="clock">Ithaca, NY</span> © 2026 Chiara Luey <button class="theme" id="theme" aria-label="Toggle dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span>
+</footer>
+<div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="Close">✕</button><div class="lb-body" id="lbBody"></div></div>
+<div class="hover-img" id="hoverImg" aria-hidden="true"><img alt=""></div>
+<div class="toast" id="toast">Copied</div>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../site.js?v=50"></script>
+</body>
+</html>

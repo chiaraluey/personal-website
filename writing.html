@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing · Chiara Luey</title>
+<meta name="description" content="Essays, research notes, and open questions by Chiara Luey.">
+<meta property="og:title" content="Writing · Chiara Luey"><meta property="og:image" content="assets/portrait.jpg">
+<script>(()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(location.search.includes('embed'))document.documentElement.classList.add('embed')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=50">
+</head>
+<body class="p-writing">
+<header class="top"><a class="brand" href="index.html">← Chiara Luey</a><nav class="top-nav"><a href="writing.html" aria-current="page">Writing</a><a href="about.html">About</a><a href="work.html">Work</a><a href="projects.html">Projects</a><a href="design.html">Design</a><a href="press.html">Press</a></nav></header>
+<main class="main">
+<div class="page-head"><h1 class="page-title" data-split>Writing</h1><p class="page-sub reveal">Essays, research notes, and things I’m trying to understand better.</p></div>
+<div class="filters reveal" id="w-filters">
+  <button class="f on" data-wf="all">All</button>
+  <button class="f" data-wf="energy">Energy &amp; Policy</button>
+  <button class="f" data-wf="research">Research</button>
+  <button class="f" data-wf="ai">AI &amp; Systems</button>
+  <button class="f" data-wf="personal">Personal</button>
+</div>
+<ul class="w-list" id="w-list"><li class="w-item reveal" data-topic="energy">
+      <a class="w-link" href="writing/clean-energy-rooms.html">
+        <span class="w-meta"><span>Field Note</span><span>·</span><span>Energy &amp; Policy</span><span>·</span><span>5 min read</span></span>
+        <span class="w-title">Why Most Clean-Energy Arguments Miss the Room</span>
+        <span class="w-sub">What passing Electric-First resolutions in four school districts taught me about persuasion, incentives, and local climate work.</span>
+      </a>
+      <span class="w-date">Dec 2026</span>
+    </li><li class="w-item reveal" data-topic="research">
+      <a class="w-link" href="writing/tailpipe-co2-thermodynamics.html">
+        <span class="w-meta"><span>Research Note</span><span>·</span><span>Catalysis &amp; Materials</span><span>·</span><span>6 min read</span></span>
+        <span class="w-title">Notes on Turning Tailpipe CO₂ into Fuel (and Where the Thermodynamics Bite)</span>
+        <span class="w-sub">What a 91% Faradaic efficiency result actually means — and the hard engineering gap between a good catalytic pathway and a real device.</span>
+      </a>
+      <span class="w-date">Nov 2026</span>
+    </li><li class="w-item reveal" data-topic="ai">
+      <a class="w-link" href="writing/engineering-benchmarks-for-ai.html">
+        <span class="w-meta"><span>Essay</span><span>·</span><span>AI &amp; Systems</span><span>·</span><span>5 min read</span></span>
+        <span class="w-title">What Actually Makes a Good Engineering Benchmark for AI</span>
+        <span class="w-sub">Why static multiple-choice tests saturate — and what changes when you grade models against deterministic physics and hidden stress cases.</span>
+      </a>
+      <span class="w-date">Oct 2026</span>
+    </li><li class="w-item reveal" data-topic="personal">
+      <a class="w-link" href="writing/circles-and-small-things.html">
+        <span class="w-meta"><span>Personal Essay</span><span>·</span><span>Craft &amp; Personal</span><span>·</span><span>4 min read</span></span>
+        <span class="w-title">Circles, Margin Notes, and Building Small Things That Last</span>
+        <span class="w-sub">On sketching waves in notebook margins, shipping small tools for campus, and why curiosity works better than a five-year plan.</span>
+      </a>
+      <span class="w-date">Sep 2026</span>
+    </li></ul>
+<section class="group" id="notebook">
+  <h2 class="g-t reveal">Notebook · Open Questions</h2>
+  <p class="nb-intro reveal">Short threads I don’t have clean answers to yet — if you’re working on any of these, I’d love to hear from you.</p>
+  <ul class="q-list"><li class="q-item reveal"><span class="q-tag">Grid &amp; storage</span><p>Where does merchant battery storage economics break first as ERCOT and CAISO midday spreads compress — chemistry degradation, interconnection queues, or financing cost?</p></li><li class="q-item reveal"><span class="q-tag">Physical AI evals</span><p>How do we design verifiable engineering benchmarks that test real-world robustness (tolerances, thermal drift, off-nominal loads) without overfitting to one simulator?</p></li><li class="q-item reveal"><span class="q-tag">Local climate policy</span><p>What makes a municipal or school-district clean-energy resolution turn into actual completed retrofits two years later instead of sitting in a binder?</p></li><li class="q-item reveal"><span class="q-tag">Materials &amp; catalysis</span><p>Which electrochemical carbon-utilization pathways actually clear full-system energy and separation economics once you leave the idealized benchtop cell?</p></li></ul>
+</section>
+<script>
+document.getElementById('w-filters')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-wf]'); if (!b) return;
+  document.querySelectorAll('#w-filters .f').forEach(x => x.classList.toggle('on', x === b));
+  const k = b.dataset.wf;
+  document.querySelectorAll('#w-list .w-item').forEach(li => li.classList.toggle('hide', k !== 'all' && li.dataset.topic !== k));
+});
+</script>
+</main>
+<footer class="ftr">
+  <nav class="ftr-nav"><a href="writing.html" aria-current="page">Writing</a><a href="about.html">About</a><a href="work.html">Work</a><a href="projects.html">Projects</a><a href="design.html">Design</a><a href="press.html">Press</a><a href="campus.html">3D Campus</a></nav>
+  <button class="copy" data-copy="chiara@luey.us">chiara@luey.us</button>
+  <div class="ftr-links"><a href="https://www.linkedin.com/in/chiara-luey" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/chiaraluey" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@ChiaraLuey" target="_blank" rel="noopener">YouTube</a></div>
+  <span class="ftr-c"><span class="clock" id="clock">Ithaca, NY</span> © 2026 Chiara Luey <button class="theme" id="theme" aria-label="Toggle dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span>
+</footer>
+<div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="Close">✕</button><div class="lb-body" id="lbBody"></div></div>
+<div class="hover-img" id="hoverImg" aria-hidden="true"><img alt=""></div>
+<div class="toast" id="toast">Copied</div>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js?v=50"></script>
+</body>
+</html>
