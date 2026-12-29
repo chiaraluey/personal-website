@@ -283,13 +283,13 @@ belief_items = ''.join(
     for i, b in enumerate(BELIEFS, 1)
 )
 
-writing_page = head('Writing', 'Essays and notes.') + f'''
+writing_page = head('writing', 'essays and notes.') + f'''
 <section class="w-sec">
-  <h2 class="w-sec-h">Essays</h2>
+  <h2 class="w-sec-h">essays</h2>
   <ul class="w-rows" id="w-list">{writing_items}</ul>
 </section>
 <section class="w-sec w-beliefs reveal">
-  <h2 class="w-sec-h">Things I believe right now</h2>
+  <h2 class="w-sec-h">things i believe right now</h2>
   <ol class="b-list">{belief_items}</ol>
 </section>'''
 
