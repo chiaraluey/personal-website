@@ -254,15 +254,18 @@ design = f'''<div class="d-wrap">
 # ---------- writing ----------
 def render_essay_body(blocks):
     parts = []
-    for kind, text in blocks:
+    for kind, content in blocks:
         if kind == 'p':
-            parts.append(f'<p>{E(text)}</p>')
+            parts.append(f'<p>{E(content)}</p>')
         elif kind == 'h2':
-            parts.append(f'<h2>{E(text)}</h2>')
+            parts.append(f'<h2>{E(content)}</h2>')
+        elif kind == 'ul':
+            items = ''.join(f'<li>{E(x)}</li>' for x in content)
+            parts.append(f'<ul class="essay-list">{items}</ul>')
         elif kind == 'quote':
-            parts.append(f'<blockquote class="essay-quote">{E(text)}</blockquote>')
+            parts.append(f'<blockquote class="essay-quote">{E(content)}</blockquote>')
         elif kind == 'note':
-            parts.append(f'<aside class="essay-note"><span>Note</span><p>{E(text)}</p></aside>')
+            parts.append(f'<aside class="essay-note"><span>Note</span><p>{E(content)}</p></aside>')
     return '\n'.join(parts)
 
 writing_items = ''.join(

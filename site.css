@@ -500,6 +500,8 @@ h1,h2,h3,.brand,.big-name,.page-t,.w-big,.pcard b,.campus-link,.stat b,.row-org,
 .essay-epigraph{margin:1.8rem 0 0;padding-left:1.1rem;border-left:1px solid var(--line);font-size:.94rem;line-height:1.65;color:var(--mute);font-style:italic}
 .essay-body{padding-top:2rem;font-size:1.05rem;line-height:1.85;color:color-mix(in srgb,var(--fg) 90%,var(--bg))}
 .essay-body>p+p{margin-top:1.3rem}
+.essay-list{margin:1.5rem 0 0 1.25rem;display:grid;gap:.45rem;font-size:1.02rem;line-height:1.7}
+.essay-list li::marker{color:var(--acc)}
 .essay-body h2{font:italic 400 1.32rem/1.3 var(--serif);color:var(--fg);margin:2.4rem 0 .85rem}
 .essay-quote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:2px solid var(--acc);font-style:italic;font-size:1.14rem;line-height:1.65;color:var(--fg)}
 .essay-note{margin:2.1rem 0;padding:1.15rem 1.35rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
