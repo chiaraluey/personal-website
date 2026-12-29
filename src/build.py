@@ -79,7 +79,7 @@ def head(title, sub):
 home = head('About', 'Environmental Engineering at Cornell.') + '''
 <div class="about-grid">
   <div class="about-copy reveal">
-    <p>Hi, I’m Chiara. I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems, and figuring out how ideas actually work in the real world.</p>
+    <p>Hi! I’m Chiara — a freshman at Cornell studying Environmental Engineering. I love learning new skills, debating big ideas, and falling in love with solving hard problems in the real world.</p>
     <p>Outside classes, I’m involved with Cornell Venture Capital, the Energy Transition Club, and WestLight Energy, and I run Energizing Youth and my jewelry brand Chiara Malia.</p>
     <p class="about-links"><a href="writing.html">Writing →</a><a href="work.html">Work →</a><a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
   </div>
@@ -191,7 +191,7 @@ landing = f'''<section class="intro">
 <div class="home">
 
   <section class="h-sec reveal h-thesis">
-    <p class="thesis">Hi, I’m Chiara. I love learning something new, solving problems, and figuring out how ideas actually work in the real world.</p>
+    <p class="thesis">Hi! I’m Chiara — I love learning new skills, debating big ideas, and falling in love with solving hard problems. Always down to talk about whatever you’re building or thinking about.</p>
   </section>
 
   <section class="h-sec reveal">
