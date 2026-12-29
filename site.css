@@ -457,3 +457,94 @@ h1,h2,h3,.brand,.big-name,.page-t,.w-big,.pcard b,.campus-link,.stat b,.row-org,
 .d-cap.on{opacity:1;transform:translate(-50%,-140%) scale(1)}
 .d-cap i{color:var(--mute)}
 @media (max-width:820px){.d-wrap{grid-template-columns:1fr;gap:1rem}.d-side{position:static}.d-nav{display:flex;flex-wrap:wrap}.d-grid{grid-template-columns:1fr}.d-cap{display:none}}
+
+/* ---------- subpage top navigation ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;max-width:var(--w);width:100%;margin:0 auto;padding:1.8rem 1.5rem 0}
+.top-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.35rem;font-size:.9rem}
+.top-nav a{color:var(--mute);text-decoration:none;transition:color .25s}
+.top-nav a:hover,.top-nav a[aria-current]{color:var(--fg)}
+.top-nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:.3em;text-decoration-thickness:1px}
+@media (max-width:680px){.top{flex-direction:column;align-items:flex-start;gap:.7rem;padding-top:1.4rem}}
+
+/* ---------- home writing list ---------- */
+.h-writing{list-style:none}
+.h-writing li{padding:.85rem 0;border-bottom:1px solid var(--line)}
+.h-writing li:first-child{border-top:1px solid var(--line)}
+.hw-row{display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;text-decoration:none!important}
+.hw-t{color:var(--fg);font-size:1.06rem;line-height:1.35;transition:color .25s}
+.hw-row:hover .hw-t{color:var(--acc)}
+.hw-m{font-size:.85rem;color:var(--mute);white-space:nowrap;font-style:italic}
+.hw-sub{margin-top:.3rem;font-size:.92rem;line-height:1.55;color:var(--mute)}
+
+/* ---------- writing archive ---------- */
+.w-list{list-style:none;border-top:1px solid var(--line)}
+.w-item{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:start;padding:1.5rem 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.w-item.hide{display:none}
+.w-link{display:flex;flex-direction:column;gap:.42rem}
+.w-meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.8rem;color:var(--mute);font-style:italic}
+.w-title{font:400 clamp(1.35rem,2.4vw,1.72rem)/1.22 var(--serif);letter-spacing:-.015em;color:var(--fg);transition:color .25s}
+.w-link:hover .w-title{color:var(--acc)}
+.w-sub{font-size:.95rem;line-height:1.6;color:var(--mute);max-width:44rem}
+.w-date{font-size:.85rem;color:var(--mute);white-space:nowrap;padding-top:.25rem;font-style:italic}
+.w-sec+.w-sec{margin-top:3.6rem}
+.w-sec-h{font:italic 400 1.15rem/1.3 var(--serif);color:var(--mute);margin-bottom:.9rem}
+.w-rows{list-style:none;border-top:1px solid var(--line)}
+.w-row{border-bottom:1px solid var(--line)}
+.w-row-link{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.05rem 0}
+.w-row-title{font:400 clamp(1.12rem,1.9vw,1.35rem)/1.35 var(--serif);letter-spacing:-.01em;color:var(--fg);transition:color .2s}
+.w-row-link:hover .w-row-title{color:var(--acc)}
+.w-row-date{font-size:.84rem;color:var(--mute);white-space:nowrap;font-style:italic}
+.b-list{list-style:none;border-top:1px solid var(--line);counter-reset:b}
+.b-list li{display:grid;grid-template-columns:2rem 1fr;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.b-num{font:italic 400 .9rem/1 var(--serif);color:var(--acc)}
+.b-list p{font-size:.98rem;line-height:1.62;color:color-mix(in srgb,var(--fg) 88%,var(--bg));margin:0}
+.nb-intro{margin-top:1rem;color:var(--mute);font-style:italic;max-width:40rem}
+@media (max-width:640px){.w-item{grid-template-columns:1fr;gap:.4rem}.w-date{padding-top:0}}
+
+/* ---------- essay page ---------- */
+.essay{max-width:660px;margin:0 auto;padding:3.2rem 0 2rem}
+.essay-head{padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.essay-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.86rem;color:var(--mute);font-style:italic;margin-bottom:1.1rem}
+.essay-kicker a{color:var(--fg);font-style:normal;transition:color .25s}
+.essay-kicker a:hover{color:var(--acc)}
+.essay-title{font:400 clamp(2.1rem,4.5vw,3.15rem)/1.12 var(--serif);letter-spacing:-.022em;color:var(--fg)}
+.essay-sub{margin-top:1.1rem;font-size:1.12rem;line-height:1.58;color:var(--mute);font-style:italic}
+.essay-epigraph{margin:1.8rem 0 0;padding-left:1.1rem;border-left:1px solid var(--line);font-size:.94rem;line-height:1.65;color:var(--mute);font-style:italic}
+.essay-body{padding-top:2rem;font-size:1.05rem;line-height:1.85;color:color-mix(in srgb,var(--fg) 90%,var(--bg))}
+.essay-body>p+p{margin-top:1.3rem}
+.essay-list{margin:1.5rem 0 0 1.25rem;display:grid;gap:.45rem;font-size:1.02rem;line-height:1.7}
+.essay-list li::marker{color:var(--acc)}
+.essay-body h2{font:italic 400 1.32rem/1.3 var(--serif);color:var(--fg);margin:2.4rem 0 .85rem}
+.essay-quote{margin:2.2rem 0;padding:.2rem 0 .2rem 1.4rem;border-left:2px solid var(--acc);font-style:italic;font-size:1.14rem;line-height:1.65;color:var(--fg)}
+.essay-note{margin:2.1rem 0;padding:1.15rem 1.35rem;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.essay-note span{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:.35rem}
+.essay-note p{font-size:.94rem;line-height:1.65;color:var(--mute);margin:0}
+.essay-foot{margin-top:3.6rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+.essay-sign{font-size:.92rem;color:var(--mute);font-style:italic}
+.essay-sign a{color:var(--fg);font-style:normal;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+.essay-sign a:hover{text-decoration-color:var(--fg)}
+.essay-pager{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.8rem}
+.essay-pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:10px;transition:border-color .25s,background .25s}
+.essay-pager a:hover{border-color:var(--fg);background:var(--soft)}
+.essay-pager small{font-size:.78rem;color:var(--mute);font-style:italic}
+.essay-pager span{font-size:.95rem;line-height:1.35;color:var(--fg)}
+.ep-next{text-align:right;grid-column:2}
+@media (max-width:640px){.essay{padding-top:2rem}.essay-pager{grid-template-columns:1fr}.ep-next{grid-column:1;text-align:left}}
+
+/* ---------- about depth: questions & reading ---------- */
+.about-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:3.2rem;align-items:start}
+.about-copy{font-size:1.03rem;line-height:1.8;color:color-mix(in srgb,var(--fg) 88%,var(--bg))}
+.about-copy p+p{margin-top:1.1rem}
+.about-links{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;margin-top:1.6rem!important;font-size:.95rem}
+.about-links a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.22em;transition:text-decoration-color .25s,color .25s}
+.about-links a:hover{color:var(--acc);text-decoration-color:var(--acc)}
+.about-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.q-list,.rd-list{list-style:none}
+.q-item,.rd-item{padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.q-tag{display:inline-block;font-size:.78rem;font-style:italic;color:var(--acc);margin-bottom:.3rem}
+.q-item p{font-size:.98rem;line-height:1.65;color:var(--fg);max-width:46rem}
+.rd-t{font-size:1.04rem;color:var(--fg)}
+.rd-a{margin-left:.6rem;font-size:.88rem;color:var(--mute);font-style:italic}
+.rd-item p{margin-top:.32rem;font-size:.93rem;line-height:1.6;color:var(--mute);max-width:46rem}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:2rem}.about-photo{max-width:280px}}
