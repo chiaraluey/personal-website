@@ -1,6 +1,6 @@
 """Generates the static pages. Run: python3 src/build.py"""
 import os, html
-from writings import ESSAYS
+from writings import ESSAYS, BELIEFS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = '52'
 E = html.escape
@@ -204,7 +204,7 @@ landing = f'''<section class="intro">
 
   <section class="h-sec reveal">
     <h2>Writing</h2>
-    <ul class="h-writing">{''.join(f'<li><a class="hw-row" href="writing/{e["slug"]}.html"><span class="hw-t">{E(e["title"])}</span><span class="hw-m">{E(e["date"])}</span></a><p class="hw-sub">{E(e["subtitle"])}</p></li>' for e in ESSAYS)}</ul>
+    <ul class="h-writing">{''.join(f'<li><a class="hw-row" href="writing/{e["slug"]}.html"><span class="hw-t">{E(e["title"])}</span><span class="hw-m">{E(e["date"])}</span></a></li>' for e in ESSAYS)}</ul>
     <p class="h-more"><a href="writing.html">All writing →</a></p>
   </section>
 
@@ -269,18 +269,29 @@ def render_essay_body(blocks):
     return '\n'.join(parts)
 
 writing_items = ''.join(
-    f'''<li class="w-item reveal">
-      <a class="w-link" href="writing/{e["slug"]}.html">
-        <span class="w-title">{E(e["title"])}</span>
-        <span class="w-sub">{E(e["subtitle"])}</span>
+    f'''<li class="w-row reveal">
+      <a class="w-row-link" href="writing/{e["slug"]}.html">
+        <span class="w-row-title">{E(e["title"])}</span>
+        <span class="w-row-date">{E(e["date"])}</span>
       </a>
-      <span class="w-date">{E(e["date"])}</span>
     </li>'''
     for e in ESSAYS
 )
 
-writing_page = head('Writing', 'Notes and essays.') + f'''
-<ul class="w-list" id="w-list">{writing_items}</ul>'''
+belief_items = ''.join(
+    f'<li><span class="b-num">{i}</span><p>{E(b)}</p></li>'
+    for i, b in enumerate(BELIEFS, 1)
+)
+
+writing_page = head('Writing', 'Essays and notes.') + f'''
+<section class="w-sec">
+  <h2 class="w-sec-h">Essays</h2>
+  <ul class="w-rows" id="w-list">{writing_items}</ul>
+</section>
+<section class="w-sec w-beliefs reveal">
+  <h2 class="w-sec-h">Things I believe right now</h2>
+  <ol class="b-list">{belief_items}</ol>
+</section>'''
 
 home += f'<section class="group" id="service"><h2 class="g-t reveal">Service</h2>{rows(SERVICE)}</section><section class="group" id="honors"><h2 class="g-t reveal">Honors</h2><ul class="honors">' + ''.join(f'<li class="reveal"><span class="h-y">{E(y)}</span><span class="h-t">{E(t)}</span><span class="h-o">{E(o)}</span></li>' for y, t, o in HONORS) + '</ul></section>'
 projects += '<section class="group" id="malia"><h2 class="g-t reveal">Chiara Malia, my jewelry brand</h2>' + jewelry.split('</div>', 1)[1] + '</section>'
@@ -316,7 +327,6 @@ for idx, e in enumerate(ESSAYS):
   <header class="essay-head">
     <p class="essay-kicker"><a href="../writing.html">← Writing</a><span>·</span><span>{E(e["date"])}</span></p>
     <h1 class="essay-title">{E(e["title"])}</h1>
-    <p class="essay-sub">{E(e["subtitle"])}</p>
   </header>
   <div class="essay-body">
     {render_essay_body(e["body"])}
@@ -327,7 +337,7 @@ for idx, e in enumerate(ESSAYS):
 </article>'''
     out_slug = f'writing/{e["slug"]}.html'
     with open(os.path.join(ROOT, out_slug), 'w') as f:
-        f.write(page(out_slug, f'{e["title"]} · Chiara Luey', e['subtitle'], essay_html, prefix='../'))
+        f.write(page(out_slug, f'{e["title"]} · Chiara Luey', e['title'], essay_html, prefix='../'))
 
 for old, new in [('service.html', 'about.html#service'), ('jewelry.html', 'projects.html#malia')]:
     with open(os.path.join(ROOT, old), 'w') as f:

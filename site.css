@@ -486,6 +486,18 @@ h1,h2,h3,.brand,.big-name,.page-t,.w-big,.pcard b,.campus-link,.stat b,.row-org,
 .w-link:hover .w-title{color:var(--acc)}
 .w-sub{font-size:.95rem;line-height:1.6;color:var(--mute);max-width:44rem}
 .w-date{font-size:.85rem;color:var(--mute);white-space:nowrap;padding-top:.25rem;font-style:italic}
+.w-sec+.w-sec{margin-top:3.6rem}
+.w-sec-h{font:italic 400 1.15rem/1.3 var(--serif);color:var(--mute);margin-bottom:.9rem}
+.w-rows{list-style:none;border-top:1px solid var(--line)}
+.w-row{border-bottom:1px solid var(--line)}
+.w-row-link{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:1.05rem 0}
+.w-row-title{font:400 clamp(1.12rem,1.9vw,1.35rem)/1.35 var(--serif);letter-spacing:-.01em;color:var(--fg);transition:color .2s}
+.w-row-link:hover .w-row-title{color:var(--acc)}
+.w-row-date{font-size:.84rem;color:var(--mute);white-space:nowrap;font-style:italic}
+.b-list{list-style:none;border-top:1px solid var(--line);counter-reset:b}
+.b-list li{display:grid;grid-template-columns:2rem 1fr;gap:.8rem;padding:.85rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.b-num{font:italic 400 .9rem/1 var(--serif);color:var(--acc)}
+.b-list p{font-size:.98rem;line-height:1.62;color:color-mix(in srgb,var(--fg) 88%,var(--bg));margin:0}
 .nb-intro{margin-top:1rem;color:var(--mute);font-style:italic;max-width:40rem}
 @media (max-width:640px){.w-item{grid-template-columns:1fr;gap:.4rem}.w-date{padding-top:0}}
 
