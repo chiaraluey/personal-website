@@ -325,8 +325,13 @@ for slug, title, desc, body, scripts, *h in PAGES:
     with open(os.path.join(ROOT, slug), 'w') as f:
         f.write(page(slug, title, desc, body, scripts, *h))
 
-# Build individual essay pages under writing/<slug>.html
-os.makedirs(os.path.join(ROOT, 'writing'), exist_ok=True)
+# Build individual essay pages under writing/<slug>.html (and remove retired ones)
+writing_dir = os.path.join(ROOT, 'writing')
+os.makedirs(writing_dir, exist_ok=True)
+active_essays = {f'{e["slug"]}.html' for e in ESSAYS}
+for fname in os.listdir(writing_dir):
+    if fname.endswith('.html') and fname not in active_essays:
+        os.remove(os.path.join(writing_dir, fname))
 for idx, e in enumerate(ESSAYS):
     prev_e = ESSAYS[idx - 1] if idx > 0 else None
     next_e = ESSAYS[idx + 1] if idx + 1 < len(ESSAYS) else None
