@@ -1,8 +1,8 @@
 """Generates the static pages. Run: python3 src/build.py"""
 import os, html
-from writings import ESSAYS, COMMONPLACE, READING_LIST
+from writings import ESSAYS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '51'
+V = '52'
 E = html.escape
 
 NAV = [('writing.html', 'Writing'), ('about.html', 'About'), ('work.html', 'Work'), ('projects.html', 'Projects'), ('design.html', 'Design'), ('press.html', 'Press'), ('campus.html', '3D Campus')]
@@ -76,20 +76,15 @@ def head(title, sub):
     return f'<div class="page-head"><h1 class="page-title" data-split>{title}</h1><p class="page-sub reveal">{sub}</p></div>'
 
 # ---------- about ----------
-questions_html = ''.join(f'<li class="q-item reveal"><span class="q-tag">{E(tag)}</span><p>{E(q)}</p></li>' for tag, q in COMMONPLACE)
-reading_html = ''.join(f'<li class="rd-item reveal"><span class="rd-t">{E(t)}</span><span class="rd-a">{E(a)}</span><p>{E(note)}</p></li>' for t, a, note in READING_LIST)
-home = head('About', 'Notebooks, half-formed theories, clean energy, and figuring out how things actually work.') + f'''
+home = head('About', 'Environmental Engineering at Cornell.') + '''
 <div class="about-grid">
   <div class="about-copy reveal">
-    <p>Hi, I’m Chiara. I’m a freshman at Cornell studying Environmental Engineering, keeping a running notebook on how people think, how physical systems behave, and why certain places, books, and objects stay with you.</p>
-    <p>I like learning something new, changing my mind when a better observation shows up, and building small concrete things — from clean-energy experiments and campus tools to jewelry and essays.</p>
-    <p>This site is half portfolio, half commonplace book. If something here sparks an argument or a tangent, send a note.</p>
-    <p class="about-links"><a href="writing.html">Read my writing →</a><a href="work.html">Work history →</a><a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
+    <p>Hi, I’m Chiara. I’m a freshman at Cornell studying Environmental Engineering. I love learning something new, solving problems, and figuring out how ideas actually work in the real world.</p>
+    <p>Outside classes, I’m involved with Cornell Venture Capital, the Energy Transition Club, and WestLight Energy, and I run Energizing Youth and my jewelry brand Chiara Malia.</p>
+    <p class="about-links"><a href="writing.html">Writing →</a><a href="work.html">Work →</a><a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
   </div>
   <figure class="about-photo reveal"><img src="assets/portrait.jpg" alt="Chiara Luey"></figure>
-</div>
-<section class="group" id="commonplace"><h2 class="g-t reveal">Commonplace · Notebook Fragments</h2><ul class="q-list">{questions_html}</ul></section>
-<section class="group" id="reading"><h2 class="g-t reveal">Books &amp; influences</h2><ul class="rd-list">{reading_html}</ul></section>'''
+</div>'''
 
 # ---------- work ----------
 CORNELL = [
@@ -210,17 +205,12 @@ landing = f'''<section class="intro">
   <section class="h-sec reveal">
     <h2>Writing</h2>
     <ul class="h-writing">{''.join(f'<li><a class="hw-row" href="writing/{e["slug"]}.html"><span class="hw-t">{E(e["title"])}</span><span class="hw-m">{E(e["date"])}</span></a><p class="hw-sub">{E(e["subtitle"])}</p></li>' for e in ESSAYS)}</ul>
-    <p class="h-more"><a href="writing.html">All essays &amp; notes →</a></p>
+    <p class="h-more"><a href="writing.html">All writing →</a></p>
   </section>
 
   <section class="h-sec reveal">
     <h2>Research</h2>
     <ul class="h-list">{res_html}</ul>
-  </section>
-
-  <section class="h-sec reveal">
-    <h2>Currently</h2>
-    <p>Keeping notebooks in Ithaca, reading Calvino and Hamming, noticing how cities and small rooms change the way people talk, and trying to stay elastic while everything rushes to harden. Always glad to trade notes — <a href="mailto:chiara@luey.us">chiara@luey.us</a>.</p>
   </section>
 
   <section class="h-sec reveal">
@@ -276,9 +266,8 @@ def render_essay_body(blocks):
     return '\n'.join(parts)
 
 writing_items = ''.join(
-    f'''<li class="w-item reveal" data-topic="{E(e["topic"])}">
+    f'''<li class="w-item reveal">
       <a class="w-link" href="writing/{e["slug"]}.html">
-        <span class="w-meta"><span>{E(e["kind"])}</span><span>·</span><span>{E(e["topic_label"])}</span><span>·</span><span>{E(e["read_time"])}</span></span>
         <span class="w-title">{E(e["title"])}</span>
         <span class="w-sub">{E(e["subtitle"])}</span>
       </a>
@@ -287,27 +276,8 @@ writing_items = ''.join(
     for e in ESSAYS
 )
 
-writing_page = head('Writing', 'Essays, journal fragments, and half-formed theories unrelated to a resume.') + f'''
-<div class="filters reveal" id="w-filters">
-  <button class="f on" data-wf="all">All</button>
-  <button class="f" data-wf="mind">Mind &amp; Culture</button>
-  <button class="f" data-wf="culture">Attention &amp; Rooms</button>
-  <button class="f" data-wf="craft">Taste &amp; Design</button>
-</div>
-<ul class="w-list" id="w-list">{writing_items}</ul>
-<section class="group" id="commonplace">
-  <h2 class="g-t reveal">Commonplace · Journal Fragments</h2>
-  <p class="nb-intro reveal">Short, unpolished scraps from my notebooks — things noticed in airports, margins, and long walks.</p>
-  <ul class="q-list">{questions_html}</ul>
-</section>
-<script>
-document.getElementById('w-filters')?.addEventListener('click', e => {{
-  const b = e.target.closest('[data-wf]'); if (!b) return;
-  document.querySelectorAll('#w-filters .f').forEach(x => x.classList.toggle('on', x === b));
-  const k = b.dataset.wf;
-  document.querySelectorAll('#w-list .w-item').forEach(li => li.classList.toggle('hide', k !== 'all' && li.dataset.topic !== k));
-}});
-</script>'''
+writing_page = head('Writing', 'Notes and essays.') + f'''
+<ul class="w-list" id="w-list">{writing_items}</ul>'''
 
 home += f'<section class="group" id="service"><h2 class="g-t reveal">Service</h2>{rows(SERVICE)}</section><section class="group" id="honors"><h2 class="g-t reveal">Honors</h2><ul class="honors">' + ''.join(f'<li class="reveal"><span class="h-y">{E(y)}</span><span class="h-t">{E(t)}</span><span class="h-o">{E(o)}</span></li>' for y, t, o in HONORS) + '</ul></section>'
 projects += '<section class="group" id="malia"><h2 class="g-t reveal">Chiara Malia, my jewelry brand</h2>' + jewelry.split('</div>', 1)[1] + '</section>'
@@ -339,19 +309,16 @@ for idx, e in enumerate(ESSAYS):
         pager_links.append(f'<a class="ep-prev" href="{prev_e["slug"]}.html"><small>← Previous</small><span>{E(prev_e["title"])}</span></a>')
     if next_e:
         pager_links.append(f'<a class="ep-next" href="{next_e["slug"]}.html"><small>Next →</small><span>{E(next_e["title"])}</span></a>')
-    epigraph_html = f'<p class="essay-epigraph">{E(e["epigraph"])}</p>' if e.get('epigraph') else ''
     essay_html = f'''<article class="essay">
   <header class="essay-head">
-    <p class="essay-kicker"><a href="../writing.html">← All writing</a><span>·</span><span>{E(e["kind"])}</span><span>·</span><span>{E(e["date"])}</span><span>·</span><span>{E(e["read_time"])}</span></p>
+    <p class="essay-kicker"><a href="../writing.html">← Writing</a><span>·</span><span>{E(e["date"])}</span></p>
     <h1 class="essay-title">{E(e["title"])}</h1>
     <p class="essay-sub">{E(e["subtitle"])}</p>
   </header>
-  {epigraph_html}
   <div class="essay-body">
     {render_essay_body(e["body"])}
   </div>
   <footer class="essay-foot">
-    <p class="essay-sign">Written by Chiara Luey · Thoughts or disagreements? <a href="mailto:chiara@luey.us">chiara@luey.us</a></p>
     <nav class="essay-pager">{''.join(pager_links)}</nav>
   </footer>
 </article>'''

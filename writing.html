@@ -8,60 +8,31 @@
 <script>(()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(location.search.includes('embed'))document.documentElement.classList.add('embed')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=51">
+<link rel="stylesheet" href="site.css?v=52">
 </head>
 <body class="p-writing">
 <header class="top"><a class="brand" href="index.html">← Chiara Luey</a><nav class="top-nav"><a href="writing.html" aria-current="page">Writing</a><a href="about.html">About</a><a href="work.html">Work</a><a href="projects.html">Projects</a><a href="design.html">Design</a><a href="press.html">Press</a></nav></header>
 <main class="main">
-<div class="page-head"><h1 class="page-title" data-split>Writing</h1><p class="page-sub reveal">Essays, journal fragments, and half-formed theories unrelated to a resume.</p></div>
-<div class="filters reveal" id="w-filters">
-  <button class="f on" data-wf="all">All</button>
-  <button class="f" data-wf="mind">Mind &amp; Culture</button>
-  <button class="f" data-wf="culture">Attention &amp; Rooms</button>
-  <button class="f" data-wf="craft">Taste &amp; Design</button>
-</div>
-<ul class="w-list" id="w-list"><li class="w-item reveal" data-topic="mind">
-      <a class="w-link" href="writing/17-vs-america.html">
-        <span class="w-meta"><span>Essay</span><span>·</span><span>Mind &amp; Culture</span><span>·</span><span>8 min read</span></span>
-        <span class="w-title">17 vs. America</span>
-        <span class="w-sub">Thoughts from a 17-year-old’s journaling on skepticism, elasticity, and neuroplasticity.</span>
+<div class="page-head"><h1 class="page-title" data-split>Writing</h1><p class="page-sub reveal">Notes and essays.</p></div>
+<ul class="w-list" id="w-list"><li class="w-item reveal">
+      <a class="w-link" href="writing/18-is-the-new-25.html">
+        <span class="w-title">18 is the new 25</span>
+        <span class="w-sub">Everyone my age talks like they are already behind on their career.</span>
       </a>
       <span class="w-date">Dec 2026</span>
-    </li><li class="w-item reveal" data-topic="culture">
-      <a class="w-link" href="writing/architecture-of-boredom.html">
-        <span class="w-meta"><span>Essay</span><span>·</span><span>Attention &amp; Memory</span><span>·</span><span>7 min read</span></span>
-        <span class="w-title">The Architecture of Boredom</span>
-        <span class="w-sub">On waiting rooms, long drives through the Central Valley, and why frictionless software flattens memory.</span>
+    </li><li class="w-item reveal">
+      <a class="w-link" href="writing/17-vs-america.html">
+        <span class="w-title">17 vs. America</span>
+        <span class="w-sub">Journal notes on skepticism, elasticity, and neuroplasticity.</span>
       </a>
       <span class="w-date">Nov 2026</span>
-    </li><li class="w-item reveal" data-topic="craft">
-      <a class="w-link" href="writing/against-aesthetic-fluency.html">
-        <span class="w-meta"><span>Essay</span><span>·</span><span>Taste &amp; Design</span><span>·</span><span>6 min read</span></span>
-        <span class="w-title">Against Aesthetic Fluency</span>
-        <span class="w-sub">Why everyone’s taste converged to the same warm minimalism, and how to keep a slightly weird eye.</span>
+    </li><li class="w-item reveal">
+      <a class="w-link" href="writing/leaving-room-to-be-bored.html">
+        <span class="w-title">Leaving room to be bored</span>
+        <span class="w-sub">Why the days you stare out a window stick longer than the ones you fill.</span>
       </a>
       <span class="w-date">Oct 2026</span>
-    </li><li class="w-item reveal" data-topic="culture">
-      <a class="w-link" href="writing/small-rooms-big-conversations.html">
-        <span class="w-meta"><span>Field Note</span><span>·</span><span>Social Physics</span><span>·</span><span>6 min read</span></span>
-        <span class="w-title">Small Rooms, Big Conversations</span>
-        <span class="w-sub">What happens to how people think when you shrink the table from forty to six.</span>
-      </a>
-      <span class="w-date">Sep 2026</span>
     </li></ul>
-<section class="group" id="commonplace">
-  <h2 class="g-t reveal">Commonplace · Journal Fragments</h2>
-  <p class="nb-intro reveal">Short, unpolished scraps from my notebooks — things noticed in airports, margins, and long walks.</p>
-  <ul class="q-list"><li class="q-item reveal"><span class="q-tag">Dec 2026 · Airports</span><p>Airports are the only places where time feels completely unmoored from the clock — someone is drinking a beer at 7:15 a.m. next to someone crying on FaceTime next to someone debugging a spreadsheet. Liminal architecture makes everyone drop their usual script.</p></li><li class="q-item reveal"><span class="q-tag">Nov 2026 · Handwriting</span><p>Typing lets you outrun your own thoughts; writing by hand forces your brain to sit in the traffic jam of a sentence until you figure out whether you actually mean it.</p></li><li class="q-item reveal"><span class="q-tag">Nov 2026 · Accents &amp; places</span><p>Spend three weeks in a new city and you start noticing which words you unconsciously soften or speed up to match the cadence of the sidewalk. Identity is way more acoustic than we admit.</p></li><li class="q-item reveal"><span class="q-tag">Oct 2026 · Second-hand books</span><p>The best part of buying a used paperback is finding someone else’s underlined sentences from 1998 — a silent argument with a stranger who thought a completely different paragraph was the heart of the book.</p></li><li class="q-item reveal"><span class="q-tag">Sep 2026 · Questions</span><p>Most people ask questions to confirm what they already think. You can tell immediately when someone asks a question because they’re genuinely willing to have their afternoon rearranged by the answer.</p></li></ul>
-</section>
-<script>
-document.getElementById('w-filters')?.addEventListener('click', e => {
-  const b = e.target.closest('[data-wf]'); if (!b) return;
-  document.querySelectorAll('#w-filters .f').forEach(x => x.classList.toggle('on', x === b));
-  const k = b.dataset.wf;
-  document.querySelectorAll('#w-list .w-item').forEach(li => li.classList.toggle('hide', k !== 'all' && li.dataset.topic !== k));
-});
-</script>
 </main>
 <footer class="ftr">
   <nav class="ftr-nav"><a href="writing.html" aria-current="page">Writing</a><a href="about.html">About</a><a href="work.html">Work</a><a href="projects.html">Projects</a><a href="design.html">Design</a><a href="press.html">Press</a><a href="campus.html">3D Campus</a></nav>
@@ -73,6 +44,6 @@ document.getElementById('w-filters')?.addEventListener('click', e => {
 <div class="hover-img" id="hoverImg" aria-hidden="true"><img alt=""></div>
 <div class="toast" id="toast">Copied</div>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 </body>
 </html>
